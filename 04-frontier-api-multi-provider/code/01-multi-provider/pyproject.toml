@@ -1,0 +1,39 @@
+# plik: 01-multi-provider/pyproject.toml
+[project]
+name = "m04-multi-provider"
+version = "0.1.0"
+description = "Moduł 4, Lekcja 1: oficjalne SDK OpenAI, Anthropic, Google Gemini i Multi-Provider Router."
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic>=0.45.0",
+    "google-genai>=1.0.0",
+    "httpx>=0.28.0",
+    "openai>=1.60.0",
+    "pydantic>=2.10.0",
+]
+
+[dependency-groups]
+dev = [
+    "mypy>=1.14.0",
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.25.0",
+    "respx>=0.22.0",
+    "ruff>=0.9.0",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unreachable = true
+
+[tool.pytest.ini_options]
+testpaths = ["."]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

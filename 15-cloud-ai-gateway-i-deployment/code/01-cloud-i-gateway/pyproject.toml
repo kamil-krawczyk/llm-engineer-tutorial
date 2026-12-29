@@ -1,0 +1,33 @@
+# plik: 01-cloud-i-gateway/pyproject.toml
+[project]
+name = "m15-cloud-i-gateway"
+version = "0.1.0"
+description = "Moduł 15, Lekcja 1: Konfiguracja AWS Bedrock / GCP Vertex AI / Azure Foundry (EU residency) oraz AI Gateway (LiteLLM)."
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic>=2.10.0",
+    "pyyaml>=6.0.2",
+]
+
+[dependency-groups]
+dev = [
+    "mypy>=1.14.0",
+    "pytest>=8.3.0",
+    "ruff>=0.9.0",
+    "types-pyyaml>=6.0.12",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unreachable = true
+
+[tool.pytest.ini_options]
+testpaths = ["."]

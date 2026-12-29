@@ -1,0 +1,28 @@
+# Sekrety i zmienne środowiskowe (NIGDY nie commitować!)
+.env
+.env.*
+!.env.example
+
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Dane robocze, bazy i artefakty lokalne
+*.db
+*.sqlite
+*.sqlite3
+*.parquet
+.coverage
+htmlcov/
+
+# System
+.DS_Store
+Thumbs.db

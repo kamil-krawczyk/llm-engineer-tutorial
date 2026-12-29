@@ -1,0 +1,36 @@
+name: AI Engineer Course CI & Eval Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - name: Validate lessons, code sync, links, and Mermaid
+        run: python3 narzedzia/sprawdz_lekcje.py
+      - name: Run Flagship Platform (Module 17) Lint, Strict Mypy & 64 Evals
+        working-directory: 17-projekt-flagowy-enterprise-copilot/code/enterprise-copilot-platform
+        run: |
+          uv sync
+          uv run ruff check .
+          uv run mypy .
+          uv run pytest -v
+      - name: Run Core Agentic, Evals & Cloud Packages (Modules 10, 11, 15, 16)
+        run: |
+          for d in \
+            10-harness-multi-agent-pamiec-i-durable-execution/code/01-harness-i-kompakcja \
+            10-harness-multi-agent-pamiec-i-durable-execution/code/02-multi-agent-a2a \
+            10-harness-multi-agent-pamiec-i-durable-execution/code/03-pamiec-durable-sandbox \
+            11-evals-i-obserwowalnosc/code/03-agent-evals \
+            15-cloud-ai-gateway-i-deployment/code/01-cloud-i-gateway \
+            15-cloud-ai-gateway-i-deployment/code/02-prod-deployment \
+            16-multimodal-i-voice-agents/code/03-browser-i-ag-ui; do
+            (cd "$d" && uv sync && uv run ruff check . && uv run mypy . && uv run pytest -v) || exit 1
+          done

@@ -1,0 +1,34 @@
+# plik: 02-prod-deployment/pyproject.toml
+[project]
+name = "m15-prod-deployment"
+version = "0.1.0"
+description = "Moduł 15, Lekcja 2: Produkcyjny FastAPI (healthz/readyz, graceful shutdown SSE), multi-stage Dockerfile i CI/CD."
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115.0",
+    "pydantic>=2.10.0",
+    "uvicorn>=0.34.0",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28.0",
+    "mypy>=1.14.0",
+    "pytest>=8.3.0",
+    "ruff>=0.9.0",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unreachable = true
+
+[tool.pytest.ini_options]
+testpaths = ["."]

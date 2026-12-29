@@ -1,0 +1,31 @@
+# plik: 02-bezpieczny-text-to-sql/pyproject.toml
+[project]
+name = "m07-bezpieczny-text-to-sql"
+version = "0.1.0"
+description = "Moduł 7, Lekcja 2: bezpieczny Text-to-SQL z walidacją AST sqlglot i bazą read-only."
+requires-python = ">=3.12"
+dependencies = [
+    "sqlglot>=26.0.0",
+]
+
+[dependency-groups]
+dev = [
+    "mypy>=1.14.0",
+    "pytest>=8.3.0",
+    "ruff>=0.9.0",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unreachable = true
+
+[tool.pytest.ini_options]
+testpaths = ["."]
